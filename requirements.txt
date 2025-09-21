@@ -1,0 +1,4 @@
+streamlit>=1.0
+pywebview>=3.7
+pandas
+numpy
