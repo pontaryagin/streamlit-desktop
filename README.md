@@ -22,6 +22,11 @@ Notes
 
 - If `pywebview` is not available the launcher will print the local URL; open `http://localhost:8501` in a browser.
 
+Cache
+
+- This app stores optional per-user cache files for generated data. On Windows the cache is created under `%LOCALAPPDATA%\streamlit-desktop\cache` by default. If `%LOCALAPPDATA%` is not available, a fallback to `~/.cache/streamlit-desktop` is used, and as a last resort a `.cache` folder is created in the current working directory.
+- To clear the cache delete the cache folder shown in the app when data is cached, or remove files under the paths above.
+
 Packaging (optional)
 
 1. Install PyInstaller in your environment: `pip install pyinstaller`
