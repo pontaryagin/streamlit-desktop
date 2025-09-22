@@ -12,6 +12,7 @@ def get_cache_dir(app_name: str = "streamlit-desktop") -> str:
     2. ~/.cache/<app_name>
     3. ./ .cache (fallback)
     """
+    # Use LOCALAPPDATA when available (Windows standard). Fallback to ~/.cache
     localappdata = os.environ.get("LOCALAPPDATA")
     if localappdata:
         p = Path(localappdata) / app_name / "cache"
@@ -28,7 +29,11 @@ def get_cache_dir(app_name: str = "streamlit-desktop") -> str:
         except OSError:
             return str(Path.cwd())
 
-    return str(p)
+    # return an absolute, resolved path to the actual physical location
+    try:
+        return str(p.resolve())
+    except Exception:
+        return str(p.absolute())
 
 
 def write_json_cache(name: str, data: Any, app_name: str = "streamlit-desktop") -> str:
