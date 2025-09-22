@@ -28,7 +28,7 @@ def open_window():
     started = wait_for_server()
     if not started:
         print("Streamlit server did not start within timeout. Open http://localhost:8501 manually.")
-    webview.create_window("Streamlit Desktop", "http://127.0.0.1:8501", width=1000, height=800)
+    webview.create_window("Streamlit Desktop", "http://127.0.0.1:8501", width=1000, height=800, text_select=True)
     webview.start()
 
 
